@@ -1,0 +1,24 @@
+extends layout
+
+block content
+  p.actions
+    a(href='/') Return to the homepage
+
+  h1 Add a record
+
+  if configError
+    .error= configError
+  if apiError
+    .error= apiError
+
+  form(method='POST' action='/update-cobj')
+    .form-group
+      label(for='name') Name
+      input#name(type='text' name='name' required value=(values && values.name) || '')
+    .form-group
+      label(for='mission_bio') Mission bio
+      textarea#mission_bio(name='mission_bio' rows='4' required)=(values && values.mission_bio) || ''
+    .form-group
+      label(for='launch_year') Launch year
+      input#launch_year(type='number' name='launch_year' required value=(values && values.launch_year) || '')
+    button(type='submit') Submit

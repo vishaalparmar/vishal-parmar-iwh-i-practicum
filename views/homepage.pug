@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  .actions
+    a(href='/update-cobj') Add to this table
+
+  h1 Space Probes
+
+  if configError
+    .error= configError
+
+  .table-wrap
+    if records && records.length
+      table
+        thead
+          tr
+            each col in columns
+              th= col.label
+        tbody
+          each row in records
+            tr
+              each col in columns
+                td= row[col.key] || ''
+    else
+      p.empty Nothing here yet.
