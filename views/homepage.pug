@@ -5,6 +5,8 @@ block content
     a(href='/update-cobj') Add to this table
 
   h1 Space Probes
+  if records && records.length
+    p.table-meta= records.length + (records.length === 1 ? ' record' : ' records')
 
   if configError
     .error= configError

@@ -29,6 +29,16 @@ th {
   background: #eee;
 }
 
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.table-meta {
+  margin: 0.25rem 0 0;
+  color: #666;
+  font-size: 0.95rem;
+}
+
 .actions {
   margin-bottom: 1rem;
 }
